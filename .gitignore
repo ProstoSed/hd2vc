@@ -1,0 +1,8 @@
+# downloaded by install.bat (too large for git; pulled from upstream releases)
+tools/
+# runtime state + backups
+state/
+# desktop capture (never commit)
+docs/panel_full.png
+*.log
+__pycache__/

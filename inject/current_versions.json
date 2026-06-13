@@ -1,0 +1,30 @@
+{
+  "unit": {
+    "typeId": "16187218042980615487",
+    "versionOffset": 44,
+    "current": 10800438,
+    "hex": "0xa4cd36",
+    "samples": 142
+  },
+  "material": {
+    "typeId": "16915718763308572383",
+    "versionOffset": 0,
+    "current": 288,
+    "hex": "0x120",
+    "samples": 190
+  },
+  "texture": {
+    "typeId": "14790446551990181426",
+    "versionOffset": 0,
+    "current": 24307606,
+    "hex": "0x172e796",
+    "samples": 400
+  },
+  "particle_fx": {
+    "typeId": "12112766700566326628",
+    "versionOffset": 0,
+    "current": 115,
+    "hex": "0x73",
+    "samples": 76
+  }
+}
