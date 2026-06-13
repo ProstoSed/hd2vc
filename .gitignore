@@ -6,3 +6,7 @@ state/
 docs/panel_full.png
 *.log
 __pycache__/
+
+# upstream community sources fetched+built at install time (no upstream license -> not redistributed)
+repatcher/upstream/
+inject/particle_core.py

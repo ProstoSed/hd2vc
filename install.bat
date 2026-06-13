@@ -44,15 +44,18 @@ set ELECTRON_RUN_AS_NODE=
 set ELECTRON_NO_ASAR=
 if errorlevel 1 ( echo  [X] injection failed & pause & exit /b 1 )
 
-rem --- 3. Python deps for the one-click Fix buttons (optional - checks/launch work without it) ---
-echo  [3/3] Checking Python (needed only for the one-click "Fix" buttons)...
+rem --- 3. Python deps + upstream sources for the one-click Fix buttons (optional) ---
+echo  [3/3] Setting up one-click Fix support (Python)...
 where python >nul 2>nul
 if %errorlevel%==0 (
   python -m pip install --quiet lz4 >nul 2>nul
-  echo      Python OK, lz4 ensured - Fix buttons enabled.
+  echo      fetching upstream migrator sources (RaidingForPants, fetched not bundled)...
+  python "%HD2VC%\inject\fetch_upstream.py"
+  echo      Python OK - Fix buttons enabled.
 ) else (
-  echo      Python NOT found. Panel/checks/tool-launchers work; one-click Fix needs Python 3 + lz4.
-  echo      Install from python.org, then run: pip install lz4
+  echo      Python NOT found. Panel / checks / tool launchers work WITHOUT Python.
+  echo      The one-click "Fix" buttons need Python 3 + lz4: install from python.org,
+  echo      then re-run this installer ^(it will fetch the migrator sources^).
 )
 
 echo.

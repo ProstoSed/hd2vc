@@ -73,9 +73,9 @@ incompatible:
 
 HD2VC stands on the shoulders of the Helldivers 2 modding community:
 - **[RaidingForPants/hd2-repatcher](https://github.com/RaidingForPants/hd2-repatcher)** — unit format
-  migration + the bundle (`slim`) reader. Vendored under `repatcher/upstream/`.
+  migration + the bundle (`slim`) reader.
 - **[RaidingForPants/hd2-particle-modder](https://github.com/RaidingForPants/hd2-particle-modder)** — the
-  particle parser/migrator. `inject/particle_core.py` is a trimmed, GUI‑free copy of its data classes.
+  particle parser/migrator. HD2VC builds a trimmed, GUI‑free `particle_core.py` from its data classes.
 - **[RaidingForPants/hd2-audio-modder](https://github.com/RaidingForPants/hd2-audio-modder)** — wwise
   audio editor (launched for sound‑mod merging).
 - **[Boxofbiscuits97/HD2SDK-CommunityEdition](https://github.com/Boxofbiscuits97/HD2SDK-CommunityEdition)**
@@ -83,8 +83,11 @@ HD2VC stands on the shoulders of the Helldivers 2 modding community:
 - **[Orbit-Studios/hd2arsenal](https://github.com/Orbit-Studios/hd2arsenal)** — the mod manager HD2VC
   plugs into.
 
-The prebuilt `.exe` tools are **downloaded from their authors' GitHub releases** by `install.bat`; they
-are not redistributed here.
+**None of the upstream code is redistributed in this repo.** Those projects carry no license, so
+`install.bat` **downloads** them from their authors' GitHub at install time onto your machine:
+the prebuilt `.exe` tools from the releases, and the migrator Python sources (`slim.py`,
+`update_unit_mods.py`, `particle_modder.py` → built into `particle_core.py`) pinned to known tags.
+This repo contains only HD2VC's own code. If any author prefers a different arrangement, open an issue.
 
 ---
 ---
@@ -110,7 +113,8 @@ file (magic `0xF0000011`):
         u64 x2 unknown, u32 dataSize, u32 streamSize, u32 gpuSize, u32 x2, u32 entryIndex
       data section (payloads; offsets are file‑relative)
 ```
-Base game archives live inside `bundles.*.nxa` (lz4‑compressed, read via the vendored `slim.py`). The
+Base game archives live inside `bundles.*.nxa` (lz4‑compressed, read via upstream `slim.py`, fetched by
+the installer). The
 asar of HD2Arsenal itself is parsed with the **correct data base offset `8 + readUInt32LE(4)`** (a common
 off‑by‑one corrupts every binary file).
 
