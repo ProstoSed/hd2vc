@@ -6,13 +6,19 @@
 > [HD2Arsenal](https://www.nexusmods.com/helldivers2/mods/4664) mod manager.
 
 <p align="center">
-  <img src="docs/panel_result.png" width="620" alt="HD2VC result window: outdated mods, fix buttons, sound overrides">
+  <img src="docs/panel_arenal.jpeg" width="880" alt="HD2VC running inside HD2Arsenal: bottom toolbar + result window">
 </p>
 
-HD2VC adds a small toolbar to the bottom of HD2Arsenal:
+HD2VC adds a small toolbar to the bottom of HD2Arsenal…
 
 <p align="center">
   <img src="docs/panel_bar.png" width="430" alt="HD2VC bottom toolbar">
+</p>
+
+…and a draggable, copyable result window that flags every outdated / conflicting mod:
+
+<p align="center">
+  <img src="docs/panel_result.png" width="620" alt="HD2VC result window: outdated mods, fix buttons, sound overrides">
 </p>
 
 ---
