@@ -86,8 +86,8 @@ HD2VC stands on the shoulders of the Helldivers 2 modding community:
   audio editor (launched for sound‑mod merging).
 - **[Boxofbiscuits97/HD2SDK-CommunityEdition](https://github.com/Boxofbiscuits97/HD2SDK-CommunityEdition)**
   — Blender SDK for mesh/material authoring.
-- **[Orbit-Studios/hd2arsenal](https://github.com/Orbit-Studios/hd2arsenal)** — the mod manager HD2VC
-  plugs into.
+- **[HD2Arsenal by Orbit Studios](https://www.nexusmods.com/helldivers2/mods/4664)** — the mod manager
+  HD2VC plugs into.
 
 **None of the upstream code is redistributed in this repo.** Those projects carry no license, so
 `install.bat` **downloads** them from their authors' GitHub at install time onto your machine:
