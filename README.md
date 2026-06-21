@@ -60,8 +60,35 @@ incompatible:
    Python bits used by the one‑click fixers.
 3. Launch HD2Arsenal — the HD2VC buttons appear on the bottom bar.
 
-> **Re‑run `install.bat` after every HD2Arsenal update.** Arsenal's auto‑updater restores the original
-> app, which removes the injection; the installer re‑applies it. (It is idempotent and version‑agnostic.)
+> **Arsenal's updater wipes the whole install folder.** When HD2Arsenal updates it runs a NSIS
+> `RMDir /r` over its entire install directory — this removes the injection **and the `HD2VC` folder
+> itself** (along with anything else you put there). You then need to reinstall. Two ways to handle it:
+
+### Option A — manual (simplest)
+Just **re‑run `install.bat` after every HD2Arsenal update**. It re‑downloads anything missing and
+re‑applies the injection (idempotent, version‑agnostic). If the whole `HD2VC` folder was wiped, clone it
+again first.
+
+### Option B — auto, survives updates (recommended)
+Set it up once so you never touch it again:
+
+1. Do **Option A** once (so the tools + Python bits are fetched and the panel works).
+2. **Move the `HD2VC` folder out** of the Arsenal install dir to a sibling location that the updater
+   never touches — e.g. `…\Games\HD2VC-src\`.
+3. From that moved folder, run:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File setup_autoreinject.ps1
+   ```
+   This registers a Scheduled Task (`HD2VC-AutoReinject`, at‑logon + hourly) that mirrors the master copy
+   back into the install dir and re‑applies the injection **whenever it detects the injection is missing**
+   — i.e. automatically after each Arsenal update. The check is cheap; the heavy work only runs post‑update.
+
+The master copy lives outside the install dir, so the updater's `RMDir /r` can't reach it; the working copy
+and injection are rebuilt by the task. To remove auto‑mode: `Unregister-ScheduledTask HD2VC-AutoReinject`.
+
+> **Known gap:** if Arsenal auto‑updates *and* relaunches within the ≤1 h window before the next task tick,
+> that one session won't have the panel until the task next runs (then relaunch Arsenal once). Logs:
+> `HD2VC-src\state\reinject.log`.
 
 **Requirements**
 - HD2Arsenal (any version) and Helldivers 2 installed.
@@ -177,6 +204,16 @@ runs `apply_integration.js` (via Arsenal's own Electron‑as‑Node, `ELECTRON_R
 
 All HD2VC code, tools and state live under the single `HD2VC/` folder so the Arsenal install stays clean.
 Paths are resolved relative to `HD2VC/`, so it works on any install location / drive.
+
+**Auto‑reinject (`reinject.ps1` + `setup_autoreinject.ps1`).** Because Arsenal's NSIS updater does
+`RMDir /r` over the whole install dir (verified by RE'ing the uninstaller — it emits the `Remove folder` /
+`Delete file` NSIS strings with no selective sub‑path operands, i.e. electron‑builder's default
+`RMDir /r $INSTDIR`), nothing left in the install folder survives an update. Option B keeps the **master
+copy outside** the install dir and a Scheduled Task runs `reinject.ps1`, which: locates the Arsenal root
+(registry `Uninstall` entry → `InstallLocation`/`DisplayIcon`, falling back to a sibling probe), `robocopy
+/MIR`s the master into `<root>\HD2VC`, then runs `apply_integration.js` via Arsenal's Electron. It only acts
+when the injection is actually missing (`resources\app.asar.bak` + `resources\app`) and skips while Arsenal
+is running (the asar is locked), so the hourly check is near‑free until an update removes the injection.
 
 ## 6. Standalone diagnostics (`diag/`)
 `hd2_mod_diagnose.js` — full read‑only audit of the deployed `data` dir (numbering gaps, corrupt/truncated
